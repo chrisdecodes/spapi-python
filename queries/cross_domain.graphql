@@ -1,0 +1,169 @@
+query CombinedVendorAnalytics {
+  analytics_vendorAnalytics_2024_09_30 {
+    manufacturingView(
+      startDate: "2025-12-01"
+      endDate: "2026-03-30"
+      aggregateBy: WEEK
+      currencyCode: "AUD"
+    ) {
+      startDate
+      endDate
+      marketplaceId
+
+      # ===== TOTALS (Overall aggregates) =====
+      totals {
+        # Sales totals
+        shippedOrders {
+          shippedUnitsWithRevenue {
+            units
+            value {
+              amount
+              currencyCode
+            }
+          }
+          averageSellingPrice {
+            amount
+            currencyCode
+          }
+        }
+        orders {
+          unfilledOrderedUnits
+          orderedUnitsWithRevenue {
+            units
+            value {
+              amount
+              currencyCode
+            }
+          }
+        }
+        costs {
+          netPPM
+        }
+
+        # Traffic totals
+        traffic {
+          glanceViews
+        }
+      }
+
+      # ===== METRICS (Granular breakdown) =====
+      metrics {
+        groupByKey {
+          asin
+          brandCode
+
+          # Geo fields (from Geo Sales)
+          shipToCountryCode
+          shipToCity
+          shipToStateOrProvince
+          shipToZipCode
+        }
+
+        metrics {
+          # ===== SALES =====
+          shippedOrders {
+            shippedUnitsWithRevenue {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            averageSellingPrice {
+              amount
+              currencyCode
+            }
+          }
+          orders {
+            unfilledOrderedUnits
+            orderedUnitsWithRevenue {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+          }
+
+          # ===== COSTS =====
+          costs {
+            netPPM
+            salesDiscount {
+              amount
+              currencyCode
+            }
+            shippedCogs {
+              amount
+              currencyCode
+            }
+            contraCogs {
+              amount
+              currencyCode
+            }
+            contraCogsPerUnit {
+              amount
+              currencyCode
+            }
+            averageSalesDiscount {
+              amount
+              currencyCode
+            }
+          }
+
+          # ===== TRAFFIC =====
+          traffic {
+            glanceViews
+          }
+
+          # ===== INVENTORY =====
+          productAvailability {
+            sellableOnHandInventory {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            unsellableOnHandInventory {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            aged90DaysSellableInventory {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            unhealthyInventory {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            sellThroughRate
+            ultraFastTrack
+            sourceableROOS
+          }
+
+          # ===== FORECASTING =====
+          forecasting {
+            startDate
+            endDate
+            weekNumber
+            demand {
+              mean
+              p70
+              p80
+              p90
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Environments & IDEs
+.venv/
+.env
+.vscode/
+.idea/
+
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Project Data
+data/
+*.json
+*.csv
+!data/.gitkeep
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
