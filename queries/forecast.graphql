@@ -1,0 +1,33 @@
+query VendorForecast {
+  analytics_vendorAnalytics_2024_09_30 {
+    manufacturingView(
+      startDate: "2025-12-01"
+      endDate: "2026-03-30"
+      aggregateBy: WEEK
+    ) {
+      startDate
+      endDate
+      marketplaceId
+
+      metrics {
+        groupByKey {
+          asin
+          brandCode
+        }
+        metrics {
+          forecasting {
+            startDate
+            endDate
+            weekNumber
+            demand {
+              mean
+              p70
+              p80
+              p90
+            }
+          }
+        }
+      }
+    }
+  }
+}

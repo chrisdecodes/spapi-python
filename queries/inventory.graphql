@@ -1,0 +1,56 @@
+query VendorInventory {
+  analytics_vendorAnalytics_2024_09_30 {
+    manufacturingView(
+      startDate: "2026-01-01"
+      endDate: "2026-01-01"
+      aggregateBy: DAY
+      currencyCode: "AUD"
+    ) {
+      startDate
+      endDate
+      marketplaceId
+
+      metrics {
+        groupByKey {
+          asin
+          brandCode
+        }
+        metrics {
+          productAvailability {
+            sellableOnHandInventory {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            unsellableOnHandInventory {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            aged90DaysSellableInventory {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            unhealthyInventory {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+            sellThroughRate
+            ultraFastTrack
+            sourceableROOS
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+query GeoSales {
+  analytics_vendorAnalytics_2024_09_30 {
+    manufacturingView(
+      startDate: "2025-12-01"
+      endDate: "2026-03-30"
+      aggregateBy: WEEK
+      currencyCode: "AUD"
+    ) {
+      startDate
+      endDate
+
+      totals {
+        shippedOrders {
+          shippedUnitsWithRevenue {
+            units
+            value {
+              amount
+              currencyCode
+            }
+          }
+        }
+      }
+
+      metrics {
+        groupByKey {
+          asin
+          shipToCountryCode
+          shipToCity
+          shipToStateOrProvince
+          shipToZipCode
+        }
+        metrics {
+          shippedOrders {
+            shippedUnitsWithRevenue {
+              units
+              value {
+                amount
+                currencyCode
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
